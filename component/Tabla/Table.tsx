@@ -97,9 +97,9 @@ export default function Table() {
 
     return (
         <div className="rounded-lg border border-gray-800">
-            <div className="p-6 border-b border-gray-800 flex justify-between items-center">
+            <div className="p-6 border-b border-gray-800 flex flex-wrap justify-between items-center">
                 <h2 className="text-xl font-semibold text-black">Aire (Calidad)</h2>
-                <div className="flex gap-4 items-center">
+                <div className="flex flex-wrap gap-4 items-center">
                     <input
                         type="text"
                         placeholder="Buscar..."
@@ -108,7 +108,7 @@ export default function Table() {
                         className="border border-gray-700 rounded-lg px-4 py-2 text-black"
                     />
 
-                    <div className="relative">
+                    <div className="relative flex items-center flex-wrap">
                         <button
                             onClick={() => dispatch({type: "TOGGLE_COLUMN_SELECTOR"})}
                             className="border border-gray-700 rounded-lg px-4 py-2 text-black flex items-center gap-2"
