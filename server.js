@@ -5,8 +5,6 @@ import {Server} from "socket.io";
 const dev = process.env.NODE_ENV !== "production";
 const baseUrl = process.env.HOSTNAME || "https://api-challenge.dofleini.com";
 
-console.log(baseUrl);
-
 const hostname = "localhost";
 const port = 3000;
 
