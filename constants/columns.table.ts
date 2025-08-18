@@ -1,0 +1,18 @@
+export const columns = [
+    {key: "CO", label: "CO(GT)", sortable: true},
+    {key: "PT08S1", label: "PT08.S1(CO)", sortable: true},
+    {key: "NMHC", label: "NMHC(GT)", sortable: true},
+    {key: "C6H6", label: "C6H6(GT)", sortable: true},
+    {key: "PT08S2", label: "PT08.S2(NMHC)", sortable: true},
+    {key: "NOx", label: "NOx(GT)", sortable: true},
+    {key: "PT08S3", label: "PT08.S3(NOx)", sortable: true},
+    {key: "NO2", label: "NO2(GT)", sortable: true},
+    {key: "PT08S4", label: "PT08.S4(NO2)", sortable: true},
+    {key: "PT08S5", label: "PT08.S5(O3)", sortable: true},
+    {key: "T", label: "T", sortable: true},
+    {key: "RH", label: "RH", sortable: true},
+    {key: "AH", label: "AH", sortable: true},
+    {key: "Date", label: "Fecha", sortable: false},
+    {key: "Time", label: "Tiempo", sortable: false},
+    {key: "createdAt", label: "Fecha de creación", sortable: true},
+]
