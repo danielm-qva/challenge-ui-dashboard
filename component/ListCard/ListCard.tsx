@@ -9,12 +9,10 @@ const ListCard = () => {
 
     useEffect(() => {
         socket.on("data-update", (newData) => {
-             console.log("📡 Data recibida:", newData);
+             // console.log("📡 Data recibida:", newData);
             setData(newData);
         });
-
         socket.emit("params-dynamic", {from: "2004-08-10", to: "2004-08-17"});
-
         return () => {
             socket.off("data-update");
             socket.off("params-dynamic");

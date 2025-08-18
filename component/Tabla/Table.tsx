@@ -16,29 +16,16 @@ const initialState = {
     showColumnSelector: false,
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const ActionType = {
-    SET_SEARCH: "SET_SEARCH",
-    SET_PAGE: "SET_PAGE",
-    SET_ROWS: "SET_ROWS",
-    SET_SORT: "SET_SORT",
-    TOGGLE_COLUMN: "TOGGLE_COLUMN",
-    TOGGLE_COLUMN_SELECTOR: "TOGGLE_COLUMN_SELECTOR",
-}
+type Action =
+    | { type: "SET_SEARCH"; payload: string }
+    | { type: "SET_PAGE"; payload: number }
+    | { type: "SET_ROWS"; payload: number }
+    | { type: "SET_SORT"; payload: { key: keyof ITable; direction: "asc" | "desc" } }
+    | { type: "TOGGLE_COLUMN"; payload: string } // nombre de la columna
+    | { type: "TOGGLE_COLUMN_SELECTOR"; payload?: boolean } // opcional
 
-// {
-//     searchTerm: string,
-//         currentPage: number,
-//     rowsPerPage: number,
-//     sortConfig: { key: string; direction: "asc" | "desc" } | null,
-//     visibleColumns: string[],
-//     showColumnSelector: boolean
-// }
 
-function reducer(state: typeof initialState, action: {
-    type: keyof typeof ActionType;
-    payload: never
-}) {
+function reducer(state: typeof initialState, action: Action) {
     switch (action.type) {
         case "SET_SEARCH":
             return {...state, searchTerm: action.payload, currentPage: 1}
@@ -77,11 +64,15 @@ export default function Table() {
 
     const sortedData = useMemo(() => {
         if (!state.sortConfig) return filteredData
+
+        const {key, direction} = state.sortConfig
+
         return [...filteredData].sort((a, b) => {
-            const aValue = a[state.sortConfig.key as keyof ITable]
-            const bValue = b[state.sortConfig.key as keyof ITable]
-            if (aValue < bValue) return state.sortConfig.direction === "asc" ? -1 : 1
-            if (aValue > bValue) return state.sortConfig.direction === "asc" ? 1 : -1
+            const aValue = a[key as keyof ITable]
+            const bValue = b[key as keyof ITable]
+
+            if (aValue < bValue) return direction === "asc" ? -1 : 1
+            if (aValue > bValue) return direction === "asc" ? 1 : -1
             return 0
         })
     }, [filteredData, state.sortConfig])
@@ -97,7 +88,7 @@ export default function Table() {
         dispatch({
             type: "SET_SORT",
             payload: {
-                key,
+                key: key as keyof ITable,
                 direction:
                     state.sortConfig?.key === key && state.sortConfig.direction === "asc"
                         ? "desc"

@@ -39,7 +39,7 @@ app.prepare().then(() => {
         };
 
         fetchData().then();
-       setInterval(fetchData, 60 * 250);
+       setInterval(fetchData, 60 * 1000);
     });
 
     // setInterval(async () => {
