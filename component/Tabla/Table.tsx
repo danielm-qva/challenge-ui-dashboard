@@ -1,11 +1,9 @@
 "use client"
-
 import {useMemo, useReducer} from "react"
 import {ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon} from 'lucide-react'
 import {useFetchData} from "../../libs/useFetchData";
 import {ITable} from "../../interface/common";
 import {columns} from "../../constants/columns.table";
-
 
 const initialState = {
     searchTerm: "",
